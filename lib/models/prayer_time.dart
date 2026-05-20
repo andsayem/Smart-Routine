@@ -1,6 +1,6 @@
 class PrayerInfo {
   final String name;
-  final String time; // e.g. "04:45 AM"
+  final String time;
   final bool isCompleted;
   final bool isMuted;
 
@@ -36,16 +36,16 @@ class PrayerInfo {
 
   factory PrayerInfo.fromJson(Map<String, dynamic> json) {
     return PrayerInfo(
-      name: json['name'] as String,
-      time: json['time'] as String,
-      isCompleted: json['isCompleted'] as bool? ?? false,
-      isMuted: json['isMuted'] as bool? ?? false,
+      name: json['name']?.toString() ?? '',
+      time: json['time']?.toString() ?? '',
+      isCompleted: json['isCompleted'] ?? false,
+      isMuted: json['isMuted'] ?? false,
     );
   }
 }
 
 class DailyPrayersState {
-  final String date; // "yyyy-MM-dd"
+  final String date;
   final List<PrayerInfo> prayers;
   final int tasbihCount;
   final int tasbihTarget;
@@ -81,15 +81,17 @@ class DailyPrayersState {
   }
 
   factory DailyPrayersState.fromJson(Map<String, dynamic> json) {
-    final prayersList = (json['prayers'] as List?)
-            ?.map((p) => PrayerInfo.fromJson(p as Map<String, dynamic>))
+    final prayersList =
+        (json['prayers'] as List<dynamic>?)
+            ?.map((p) => PrayerInfo.fromJson(Map<String, dynamic>.from(p)))
             .toList() ??
         [];
+
     return DailyPrayersState(
-      date: json['date'] as String,
+      date: json['date']?.toString() ?? '',
       prayers: prayersList,
-      tasbihCount: json['tasbihCount'] as int? ?? 0,
-      tasbihTarget: json['tasbihTarget'] as int? ?? 33,
+      tasbihCount: json['tasbihCount'] ?? 0,
+      tasbihTarget: json['tasbihTarget'] ?? 33,
     );
   }
 }
